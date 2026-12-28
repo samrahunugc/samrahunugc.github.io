@@ -167,6 +167,26 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
 }
 @media(max-width:380px){.servergrid{grid-template-columns:1fr}.server{min-height:138px}.nav-actions{gap:7px}.language-picker select{max-width:90px}}
 </style>
+<style>
+.hero{isolation:isolate;background:#070809}
+.hero-scene{position:absolute;inset:-2%;z-index:0;background:linear-gradient(90deg,#030504d9,#05060555 48%,#030504b8),linear-gradient(0deg,#090a09 0%,transparent 38%,#0007 100%),url("assets/dayz-scene.png") center 43%/cover no-repeat;transform:scale(1.025)}
+.hero:before{display:block;content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 12%,#050606b8 100%),linear-gradient(#dedbcf0b 1px,transparent 1px),linear-gradient(90deg,#dedbcf0b 1px,transparent 1px);background-size:100% 100%,72px 72px,72px 72px;mask-image:radial-gradient(ellipse at center,#000 18%,transparent 82%)}
+.hero:after{z-index:1;background:linear-gradient(110deg,transparent 0 46%,#ed202912 49%,#fff2 50%,#ed202912 51%,transparent 55%);background-size:240% 100%;background-position:-140% 0;box-shadow:inset 0 0 130px 12px #000,inset 0 -95px 70px -55px #000;pointer-events:none}
+.hero-inner{z-index:2}
+.hero-inner:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.65;background:linear-gradient(var(--red),var(--red)) left top/48px 2px no-repeat,linear-gradient(var(--red),var(--red)) left top/2px 34px no-repeat,linear-gradient(var(--red),var(--red)) right top/48px 2px no-repeat,linear-gradient(var(--red),var(--red)) right top/2px 34px no-repeat,linear-gradient(var(--red),var(--red)) left bottom/48px 2px no-repeat,linear-gradient(var(--red),var(--red)) left bottom/2px 34px no-repeat,linear-gradient(var(--red),var(--red)) right bottom/48px 2px no-repeat,linear-gradient(var(--red),var(--red)) right bottom/2px 34px no-repeat}
+.hero-intel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(650px,100%);margin:24px auto 0}
+.hero-intel div{padding:10px 12px;border:1px solid #c5c1b33b;background:#07090bc9;box-shadow:inset 0 0 18px #000;text-align:left}
+.hero-intel small{display:block;color:#a8a99d;font:700 9px 'Share Tech Mono',monospace;letter-spacing:2px}
+.hero-intel strong{display:block;margin-top:5px;color:#f1eee8;font:900 14px Impact,'Arial Narrow',sans-serif;letter-spacing:1px}
+.hero-cta .ghost{display:inline-flex;align-items:center;justify-content:center;min-width:190px;border:1px solid #b4b2a1;background:#080a0bd9;color:#f1eee8;clip-path:polygon(5% 0,95% 0,100% 20%,100% 80%,95% 100%,5% 100%,0 80%,0 20%);font:900 15px Impact,'Arial Narrow',sans-serif;letter-spacing:1px}
+.hero-cta .ghost:hover{border-color:var(--red);box-shadow:inset 0 0 20px #ed202933,0 0 15px #ed202933}
+@keyframes bsbv-scene-drift{from{transform:scale(1.025) translateX(-.25%)}to{transform:scale(1.075) translateX(.25%)}}
+@keyframes bsbv-scan{from{background-position:-140% 0}to{background-position:140% 0}}
+@media(prefers-reduced-motion:no-preference){.hero-scene{animation:bsbv-scene-drift 28s ease-in-out infinite alternate}.hero:after{animation:bsbv-scan 18s ease-in-out infinite}}
+@media(max-width:700px){.hero-scene{background-position:center,center,40% center}.hero-inner:before{inset:8px 2px}.hero-intel{gap:6px;margin-top:20px;padding:0 6px}.hero-intel div{padding:9px 5px}.hero-intel small{font-size:8px;letter-spacing:1px}.hero-intel strong{font-size:11px;letter-spacing:.5px}.hero-cta{gap:8px}.hero-cta .ghost{width:min(390px,94vw);padding:13px 15px;font-size:13px}.hero-url{margin-top:10px}}
+@media(max-width:380px){.hero-intel{gap:4px}.hero-intel div{padding:8px 3px}.hero-intel strong{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.hero-scene,.hero:after{animation:none!important}}
+</style>
 </head>
 <body>
 <header>
@@ -194,12 +214,19 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
 </header>
 <main id="home">
   <section class="hero">
+    <div class="hero-scene" aria-hidden="true"></div>
     <div class="hero-inner">
       <div class="topline" data-i18n="hero.kicker">BSBV SURVIVOR NETWORK // XBOX</div>
       <h1><span>BSBV</span><strong>DAYZ</strong></h1>
       <p class="slogan" data-i18n-html="hero.slogan">SURVIVE <b>•</b> BUILD <b>•</b> TRADE <b>•</b> FIGHT</p>
+      <div class="hero-intel" aria-hidden="true">
+        <div><small data-i18n="hero.platform">PLATFORM</small><strong>XBOX</strong></div>
+        <div><small data-i18n="hero.maps">MAPS</small><strong>LIVONIA / CHERNARUS</strong></div>
+        <div><small data-i18n="hero.access">ACCESS</small><strong>WHITELIST</strong></div>
+      </div>
       <div class="hero-cta">
         <a class="join" href="https://discord.gg/bsbvdayz" target="_blank" rel="noopener"><span class="discord-mark" aria-hidden="true">●</span><span data-i18n="hero.join">JOIN THE BSBV COMMUNITY</span></a>
+        <a class="ghost" href="#server-info" data-i18n="hero.servers">VIEW SERVERS</a>
       </div>
       <p class="hero-url">DISCORD.GG/BSBVDAYZ</p>
     </div>
@@ -283,6 +310,8 @@ const translations = {
     "hero.kicker": "BSBV SURVIVOR NETWORK // XBOX",
     "hero.slogan": "SURVIVE <b>•</b> BUILD <b>•</b> TRADE <b>•</b> FIGHT",
     "hero.join": "JOIN THE BSBV COMMUNITY",
+    "hero.platform": "PLATFORM", "hero.maps": "MAPS", "hero.access": "ACCESS",
+    "hero.servers": "VIEW SERVERS",
     "server.livonia": "LIVONIA", "server.chernarus": "CHERNARUS",
     "server.snipers": "SNIPERS", "server.m4": "M4 DEATHMATCH",
     "server.main": "MAIN SERVER", "server.pvp": "PVP SERVER",
@@ -317,6 +346,8 @@ const translations = {
     "hero.kicker": "BSBV TÚLÉLŐI HÁLÓZAT // XBOX",
     "hero.slogan": "ÉLD TÚL <b>•</b> ÉPÍTS <b>•</b> KERESKEDJ <b>•</b> HARCOLJ",
     "hero.join": "CSATLAKOZZ A BSBV KÖZÖSSÉGHEZ",
+    "hero.platform": "PLATFORM", "hero.maps": "TÉRKÉPEK", "hero.access": "BELÉPÉS",
+    "hero.servers": "SZERVERLISTA",
     "server.livonia": "LIVONIA", "server.chernarus": "CHERNARUS",
     "server.snipers": "MESTERLÖVÉSZ", "server.m4": "M4 DEATHMATCH",
     "server.main": "FŐ SZERVER", "server.pvp": "PVP SZERVER",
