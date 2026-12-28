@@ -186,6 +186,14 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
 @media(max-width:700px){.hero-scene{background-position:center,center,40% center}.hero-inner:before{inset:8px 2px}.hero-intel{gap:6px;margin-top:20px;padding:0 6px}.hero-intel div{padding:9px 5px}.hero-intel small{font-size:8px;letter-spacing:1px}.hero-intel strong{font-size:11px;letter-spacing:.5px}.hero-cta{gap:8px}.hero-cta .ghost{width:min(390px,94vw);padding:13px 15px;font-size:13px}.hero-url{margin-top:10px}}
 @media(max-width:380px){.hero-intel{gap:4px}.hero-intel div{padding:8px 3px}.hero-intel strong{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.hero-scene,.hero:after{animation:none!important}}
+.directory-section{background:linear-gradient(180deg,#0b0d0e,#121516 50%,#090a0b);border-top:1px solid #333739;border-bottom:1px solid #333739}
+.directory-panel{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 30px;border:1px solid #55595a;background:linear-gradient(90deg,#090b0dec,#101315da),url("assets/dayz-scene.png") center 48%/cover;box-shadow:inset 0 0 35px #000}
+.directory-panel:before{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.directory-copy{position:relative;z-index:1;max-width:680px}
+.directory-copy h2{margin:0 0 8px;font:900 clamp(25px,3vw,36px)/1 Impact,'Arial Narrow',sans-serif;letter-spacing:1px}
+.directory-copy p{margin:0;color:#c3c4bf;font:14px/1.6 Arial,sans-serif}
+.directory-panel .join{position:relative;z-index:1;white-space:nowrap}
+@media(max-width:700px){.directory-panel{align-items:stretch;flex-direction:column;padding:20px;gap:16px}.directory-panel .join{white-space:normal;text-align:center}}
 </style>
 </head>
 <body>
@@ -195,6 +203,7 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
     <nav class="navlinks" id="main-nav" aria-label="Main navigation">
       <a class="active" href="#home" data-i18n="nav.home">HOME</a>
       <a href="#server-info" data-i18n="nav.servers">SERVER INFO</a>
+      <a href="#dayz-servers" data-i18n="nav.dayzServers">DAYZ SERVERS</a>
       <a href="#features" data-i18n="nav.features">FEATURES</a>
       <a href="#rules" data-i18n="nav.rules">RULES</a>
       <a href="#events" data-i18n="nav.events">EVENTS</a>
@@ -239,6 +248,17 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
         <article class="server"><span class="server-mark" aria-hidden="true">◉</span><div class="serial">BSBV // 02</div><h3 data-i18n="server.chernarus">CHERNARUS</h3><p data-i18n="server.main">MAIN SERVER</p></article>
         <article class="server"><span class="server-mark" aria-hidden="true">⌖</span><div class="serial">BSBV // 03</div><h3 data-i18n="server.snipers">SNIPERS</h3><p data-i18n="server.pvp">PVP SERVER</p></article>
         <article class="server"><span class="server-mark" aria-hidden="true">✦</span><div class="serial">BSBV // 04</div><h3 data-i18n="server.m4">M4 DEATHMATCH</h3><p data-i18n="server.pvp">PVP SERVER</p></article>
+      </div>
+    </div>
+  </section>
+  <section id="dayz-servers" class="directory-section">
+    <div class="shell">
+      <div class="directory-panel">
+        <div class="directory-copy">
+          <h2 data-i18n="directory.title">DAYZ SERVER DIRECTORY</h2>
+          <p data-i18n="directory.description">Open the live DayZBot server list and select Xbox to browse Xbox servers.</p>
+        </div>
+        <a class="join" href="https://dayzbot.com/servers" target="_blank" rel="noopener" data-i18n="directory.cta">OPEN LIVE SERVER LIST</a>
       </div>
     </div>
   </section>
@@ -306,12 +326,16 @@ const translations = {
     description: "Survive, build, trade and fight with the BSBV DayZ community.",
     "language.label": "Language", "nav.menu": "Toggle navigation",
     "nav.home": "HOME", "nav.servers": "SERVER INFO", "nav.features": "FEATURES",
+    "nav.dayzServers": "DAYZ SERVERS",
     "nav.rules": "RULES", "nav.events": "EVENTS", "nav.discord": "DISCORD", "nav.join": "JOIN DISCORD",
     "hero.kicker": "BSBV SURVIVOR NETWORK // XBOX",
     "hero.slogan": "SURVIVE <b>•</b> BUILD <b>•</b> TRADE <b>•</b> FIGHT",
     "hero.join": "JOIN THE BSBV COMMUNITY",
     "hero.platform": "PLATFORM", "hero.maps": "MAPS", "hero.access": "ACCESS",
     "hero.servers": "VIEW SERVERS",
+    "directory.title": "DAYZ SERVER DIRECTORY",
+    "directory.description": "Open the live DayZBot server list and select Xbox to browse Xbox servers.",
+    "directory.cta": "OPEN LIVE SERVER LIST",
     "server.livonia": "LIVONIA", "server.chernarus": "CHERNARUS",
     "server.snipers": "SNIPERS", "server.m4": "M4 DEATHMATCH",
     "server.main": "MAIN SERVER", "server.pvp": "PVP SERVER",
@@ -342,12 +366,16 @@ const translations = {
     description: "Túlélés, építkezés, kereskedés és harc a BSBV DayZ közösségével.",
     "language.label": "Nyelv", "nav.menu": "Navigáció megnyitása",
     "nav.home": "FŐOLDAL", "nav.servers": "SZERVERINFÓ", "nav.features": "JELLEMZŐK",
+    "nav.dayzServers": "DAYZ SZERVEREK",
     "nav.rules": "SZABÁLYOK", "nav.events": "ESEMÉNYEK", "nav.discord": "DISCORD", "nav.join": "CSATLAKOZZ DISCORDON",
     "hero.kicker": "BSBV TÚLÉLŐI HÁLÓZAT // XBOX",
     "hero.slogan": "ÉLD TÚL <b>•</b> ÉPÍTS <b>•</b> KERESKEDJ <b>•</b> HARCOLJ",
     "hero.join": "CSATLAKOZZ A BSBV KÖZÖSSÉGHEZ",
     "hero.platform": "PLATFORM", "hero.maps": "TÉRKÉPEK", "hero.access": "BELÉPÉS",
     "hero.servers": "SZERVERLISTA",
+    "directory.title": "DAYZ SZERVERJEGYZÉK",
+    "directory.description": "Nyisd meg a DayZBot élő szerverlistáját, majd válaszd az Xbox szűrőt az Xbox-szerverekhez.",
+    "directory.cta": "ÉLŐ SZERVERLISTA MEGNYITÁSA",
     "server.livonia": "LIVONIA", "server.chernarus": "CHERNARUS",
     "server.snipers": "MESTERLÖVÉSZ", "server.m4": "M4 DEATHMATCH",
     "server.main": "FŐ SZERVER", "server.pvp": "PVP SZERVER",
