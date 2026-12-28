@@ -1,2 +1,3 @@
-# samrahunugc.github.io
-Personal GitHub Pages site hosting the BSBV DayZ website
+# BSBV DayZ Survival Zone
+
+The bilingual BSBV community website, published with GitHub Pages.
