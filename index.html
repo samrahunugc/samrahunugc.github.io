@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="theme-color" content="#090a09">
 <title id="page-title">BSBV | DayZ Survival Zone</title>
 <meta id="page-description" name="description" content="Survive, scavenge, build and fight with the BSBV DayZ Xbox community.">
@@ -159,7 +162,7 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
   .topline{font-size:9px;letter-spacing:2px}.slogan{font-size:10px;letter-spacing:1.5px}.hero-url{font-size:10px;letter-spacing:2px}
   .hero-cta .join{font-size:17px;padding:15px 18px;min-width:0;width:min(390px,94vw)}
   section{padding:32px 0}.section-heading{gap:9px}.section-heading:before,.section-heading:after{width:10vw}.section-heading h2{font-size:26px}
-  .servergrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.server{min-height:150px;padding:13px}.server h3{font-size:22px}.server p{font-size:9px;letter-spacing:1px}.server .serial{font-size:8px}
+  .servergrid{grid-template-columns:1fr;gap:9px}.server{min-height:150px;padding:13px}.server h3{font-size:22px}.server p{font-size:9px;letter-spacing:1px}.server .serial{font-size:8px}
   .features{grid-template-columns:repeat(2,1fr)}.feature:nth-child(2n){border-right:0}.feature:nth-child(4){border-right:0}
   .briefing-grid{grid-template-columns:1fr;gap:16px}.info-panel{padding:17px}.info-panel h2{font-size:25px}.rules-list li,.join-steps li{font-size:13px}
   .events-strip{align-items:flex-start;padding:15px;flex-direction:column}.events-count{font-size:28px}
@@ -187,6 +190,13 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
 @media(max-width:380px){.hero-intel{gap:4px}.hero-intel div{padding:8px 3px}.hero-intel strong{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.hero-scene,.hero:after{animation:none!important}}
 .directory-section{background:linear-gradient(180deg,#0b0d0e,#121516 50%,#090a0b);border-top:1px solid #333739;border-bottom:1px solid #333739}
+.server-directory-search{display:flex;align-items:center;gap:12px;margin:-8px auto 18px;max-width:520px}
+.server-directory-search label{font:900 12px 'Share Tech Mono',monospace;letter-spacing:1px;color:#bbb}
+.server-directory-search input{width:100%;min-height:42px;padding:10px 13px;border:1px solid #666a69;background:#090b0c;color:#f1eee8;font:700 14px Arial,sans-serif;outline:none}
+.server-directory-search input:focus{border-color:var(--red);box-shadow:0 0 14px #ed202933}
+.server-profile.is-filtered-out{display:none}
+.server-directory-empty{display:none;margin:0 0 16px;text-align:center;color:#bbb;font:13px Arial,sans-serif}
+.server-directory-empty.visible{display:block}
 .directory-panel{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 30px;border:1px solid #55595a;background:linear-gradient(90deg,#090b0dec,#101315da),url("assets/dayz-scene.png") center 48%/cover;box-shadow:inset 0 0 35px #000}
 .directory-panel:before{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
 .directory-copy{position:relative;z-index:1;max-width:680px}
@@ -294,6 +304,11 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
     <div class="shell">
       <div class="section-heading"><h2><b>///</b> <span data-i18n="directory.title">CHOOSE YOUR SERVER</span> <b>///</b></h2></div>
       <p class="intro" data-i18n="directory.description">Three Xbox experiences. Pick your fight.</p>
+      <div class="server-directory-search">
+        <label for="server-search" data-i18n="directory.searchLabel">SEARCH</label>
+        <input id="server-search" type="search" autocomplete="off" data-i18n-placeholder="directory.searchPlaceholder" placeholder="Map, loot, PvP, raiding...">
+      </div>
+      <p id="server-directory-empty" class="server-directory-empty" data-i18n="directory.noResults">No matching server found.</p>
       <div class="server-profile-grid">
         <article class="server-profile">
           <div class="server-profile-head">
@@ -446,6 +461,9 @@ const translations = {
     "hero.servers": "VIEW SERVERS",
     "directory.title": "CHOOSE YOUR SERVER",
     "directory.description": "Three Xbox experiences. Pick your fight.",
+    "directory.searchLabel": "SEARCH",
+    "directory.searchPlaceholder": "Map, loot, PvP, raiding...",
+    "directory.noResults": "No matching server found.",
     "directory.cta": "OPEN DAYZBOT LIVE LIST",
     "directory.sourceNote": "Live player counts are not embedded yet; open the DayZBot server directory.",
     "server.cherno.name": "100x | BsBv Cherno",
@@ -546,6 +564,9 @@ const translations = {
     "hero.servers": "SZERVERLISTA",
     "directory.title": "VÁLASSZ SZERVERT",
     "directory.description": "Három Xbox-élmény. Válaszd ki, melyik illik hozzád.",
+    "directory.searchLabel": "KERESÉS",
+    "directory.searchPlaceholder": "Térkép, loot, PvP, raidelés...",
+    "directory.noResults": "Nincs találat a szűrésre.",
     "directory.cta": "DAYZBOT ÉLŐ LISTA",
     "directory.sourceNote": "Az élő játékosszám még nincs beágyazva; nyisd meg a DayZBot szerverjegyzékét.",
     "server.cherno.name": "100x | BsBv Cherno",
@@ -635,6 +656,9 @@ const translations = {
 const languageSelect = document.querySelector("#language-select");
 const menuToggle = document.querySelector("#menu-toggle");
 const mainNav = document.querySelector("#main-nav");
+const serverSearch = document.querySelector("#server-search");
+const serverProfiles = Array.from(document.querySelectorAll(".server-profile"));
+const serverDirectoryEmpty = document.querySelector("#server-directory-empty");
 
 function setLanguage(language) {
   const text = translations[language];
@@ -646,6 +670,9 @@ function setLanguage(language) {
   });
   document.querySelectorAll("[data-i18n-html]").forEach((element) => {
     element.innerHTML = text[element.dataset.i18nHtml];
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+    element.placeholder = text[element.dataset.i18nPlaceholder];
   });
   menuToggle.setAttribute("aria-label", text["nav.menu"]);
   languageSelect.value = language;
@@ -663,6 +690,16 @@ mainNav.querySelectorAll("a").forEach((link) => {
     menuToggle.setAttribute("aria-expanded", "false");
     mainNav.classList.remove("open");
   });
+});
+serverSearch.addEventListener("input", () => {
+  const query = serverSearch.value.trim().toLocaleLowerCase();
+  let visibleCount = 0;
+  serverProfiles.forEach((profile) => {
+    const matches = !query || profile.textContent.toLocaleLowerCase().includes(query);
+    profile.classList.toggle("is-filtered-out", !matches);
+    if (matches) visibleCount += 1;
+  });
+  serverDirectoryEmpty.classList.toggle("visible", visibleCount === 0);
 });
 setLanguage(window.localStorage.getItem("bsbv-language") === "hu" ? "hu" : "en");
 </script>
