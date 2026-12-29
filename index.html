@@ -194,6 +194,45 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
 .directory-copy p{margin:0;color:#c3c4bf;font:14px/1.6 Arial,sans-serif}
 .directory-panel .join{position:relative;z-index:1;white-space:nowrap}
 @media(max-width:700px){.directory-panel{align-items:stretch;flex-direction:column;padding:20px;gap:16px}.directory-panel .join{white-space:normal;text-align:center}}
+.servergrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.server-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.server-profile{position:relative;padding:22px;border:1px solid #55595a;background:linear-gradient(180deg,#15181a,#090b0c);box-shadow:inset 0 0 32px #000;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.server-profile:hover,.server-profile:focus-within{transform:translateY(-3px);border-color:var(--red);box-shadow:inset 0 0 32px #000,0 8px 22px #000a}
+.server-profile:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
+.server-profile-head{display:flex;align-items:center;gap:13px;border-bottom:1px solid #393d3e;padding-bottom:15px}
+.server-emblem{display:grid;place-items:center;flex:0 0 48px;height:48px;border:1px solid #6c272a;background:#180d0e;color:#f1eee8;font-size:26px}
+.server-profile-head h3{margin:4px 0 0;font:900 clamp(22px,2.4vw,30px)/1 Impact,'Arial Narrow',sans-serif}
+.server-profile-head .serial{font:700 10px 'Share Tech Mono',monospace;letter-spacing:2px;color:#b8b7ac}
+.server-loot{margin-left:auto;padding:7px 9px;border:1px solid var(--red);color:#fff;font:900 12px Impact,'Arial Narrow',sans-serif;white-space:nowrap}
+.server-profile>p{color:#d0d0ca;font:14px/1.6 Arial,sans-serif}
+.server-more{margin-top:16px;border-top:1px solid #383b3c}
+.server-more summary,.rule-accordion summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:14px 0;color:#f1eee8;font:900 15px Impact,'Arial Narrow',sans-serif;letter-spacing:.7px}
+.server-more summary::-webkit-details-marker,.rule-accordion summary::-webkit-details-marker{display:none}
+.server-more summary:after,.rule-accordion summary:after{content:"+";color:var(--red);font:900 21px Arial,sans-serif}
+.server-more[open] summary:after,.rule-accordion[open] summary:after{content:"−"}
+.server-more:not([open])> :not(summary){display:none}
+.server-feature-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;list-style:none;padding:0;margin:0 0 14px}
+.server-feature-list li{padding:8px 0;border-bottom:1px solid #2e3233;color:#ddd;font:12px/1.4 'Share Tech Mono',monospace}
+.server-feature-list li:before{content:"// ";color:var(--red)}
+.server-more p{margin:12px 0;color:#c5c6c1;font:13px/1.6 Arial,sans-serif}
+.server-profile .join{margin-top:12px}
+.community-note{margin-top:18px;padding:17px 20px;border-left:3px solid var(--red);background:#101315;color:#c9c9c2;font:13px/1.6 Arial,sans-serif}
+.community-note p{margin:4px 0}
+.directory-source{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:18px;color:#a8aaa4;font:11px 'Share Tech Mono',monospace}
+.rules-accordion{display:grid;gap:9px}
+.rule-accordion{padding:0 16px;border:1px solid #45494a;background:#0b0d0ee8}
+.rule-accordion summary{font-size:16px}
+.rule-content{padding:0 0 14px;color:#d0d0ca;font:13px/1.6 Arial,sans-serif}
+.rule-content ul{padding-left:20px;margin:0}
+.rule-content>ul>li{padding:6px 0;border-bottom:1px solid #292d2e}
+.rule-content li::marker{color:var(--red)}
+.rule-content li ul{margin:5px 0}
+.rule-content li ul li{padding:3px 0}
+.rule-content strong{color:#fff}
+.briefing-grid{align-items:start}
+.join-steps li{align-items:flex-start}
+@media(max-width:700px){.servergrid,.server-profile-grid{grid-template-columns:1fr}.server-profile{padding:17px}.server-profile-head h3{font-size:24px}.server-feature-list{grid-template-columns:1fr}.directory-source{align-items:stretch;flex-direction:column}.rule-accordion{padding:0 12px}.rule-content{font-size:12px}}
+@media(hover:hover){.server-profile:hover .server-more:not([open])>ul.server-feature-list{display:grid}.server-profile:hover .server-more:not([open])>div{display:block}}
 </style>
 </head>
 <body>
@@ -230,8 +269,8 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
       <p class="slogan" data-i18n-html="hero.slogan">SURVIVE <b>•</b> BUILD <b>•</b> TRADE <b>•</b> FIGHT</p>
       <div class="hero-intel" aria-hidden="true">
         <div><small data-i18n="hero.platform">PLATFORM</small><strong>XBOX</strong></div>
-        <div><small data-i18n="hero.maps">MAPS</small><strong>LIVONIA / CHERNARUS</strong></div>
-        <div><small data-i18n="hero.access">ACCESS</small><strong>WHITELIST</strong></div>
+        <div><small data-i18n="hero.maps">SERVERS</small><strong>CHERNO / VANILLA+</strong></div>
+        <div><small data-i18n="hero.access">PLAYSTYLE</small><strong>PVP / SURVIVAL</strong></div>
       </div>
       <div class="hero-cta">
         <a class="join" href="https://discord.gg/bsbvdayz" target="_blank" rel="noopener"><span class="discord-mark" aria-hidden="true">●</span><span data-i18n="hero.join">JOIN THE BSBV COMMUNITY</span></a>
@@ -244,21 +283,61 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
   <section id="server-info">
     <div class="shell">
       <div class="servergrid">
-        <article class="server"><span class="server-mark" aria-hidden="true">♜</span><div class="serial">BSBV // 01</div><h3 data-i18n="server.livonia">LIVONIA</h3><p data-i18n="server.main">MAIN SERVER</p></article>
-        <article class="server"><span class="server-mark" aria-hidden="true">◉</span><div class="serial">BSBV // 02</div><h3 data-i18n="server.chernarus">CHERNARUS</h3><p data-i18n="server.main">MAIN SERVER</p></article>
-        <article class="server"><span class="server-mark" aria-hidden="true">⌖</span><div class="serial">BSBV // 03</div><h3 data-i18n="server.snipers">SNIPERS</h3><p data-i18n="server.pvp">PVP SERVER</p></article>
-        <article class="server"><span class="server-mark" aria-hidden="true">✦</span><div class="serial">BSBV // 04</div><h3 data-i18n="server.m4">M4 DEATHMATCH</h3><p data-i18n="server.pvp">PVP SERVER</p></article>
+        <article class="server"><span class="server-mark" aria-hidden="true">♜</span><div class="serial">BSBV // XBOX // 01</div><h3 data-i18n="server.cherno.name">100x | BsBv Cherno</h3><p data-i18n="server.cherno.short">10x BOOSTED LOOT · KOS PVP</p><span class="tag" data-i18n="server.cherno.tag">WEEKEND RAIDS</span></article>
+        <article class="server"><span class="server-mark" aria-hidden="true">◈</span><div class="serial">BSBV // XBOX // 02</div><h3 data-i18n="server.vanilla.name">BsBv Vanilla+</h3><p data-i18n="server.vanilla.short">2x LOOT · 24/7 RAIDING</p><span class="tag" data-i18n="server.vanilla.tag">OFFICIAL-STYLE</span></article>
       </div>
     </div>
   </section>
   <section id="dayz-servers" class="directory-section">
     <div class="shell">
-      <div class="directory-panel">
-        <div class="directory-copy">
-          <h2 data-i18n="directory.title">DAYZ SERVER DIRECTORY</h2>
-          <p data-i18n="directory.description">Open the live DayZBot server list and select Xbox to browse Xbox servers.</p>
+      <div class="section-heading"><h2><b>///</b> <span data-i18n="directory.title">CHOOSE YOUR SERVER</span> <b>///</b></h2></div>
+      <p class="intro" data-i18n="directory.description">Two Xbox experiences. Pick your fight.</p>
+      <div class="server-profile-grid">
+        <article class="server-profile">
+          <div class="server-profile-head">
+            <span class="server-emblem" aria-hidden="true">♜</span>
+            <div><div class="serial">BSBV // XBOX // CHERNO</div><h3 data-i18n="server.cherno.name">100x | BsBv Cherno</h3></div>
+            <span class="server-loot" data-i18n="server.cherno.loot">10x LOOT</span>
+          </div>
+          <p data-i18n="server.cherno.pitch">For players who miss the old DayZ feeling: hardcore PvP, open KOS traders and a real grind economy.</p>
+          <details class="server-more">
+            <summary data-i18n="server.details">SERVER DETAILS</summary>
+            <ul class="server-feature-list" data-i18n-html="server.cherno.features">
+              <li>10x Boosted Loot</li><li>Open KOS Traders</li><li>Glock Spawn</li><li>Hulk Bot</li><li>DayZ++</li><li>Custom Faction Bases</li><li>Free 100m Base Ping</li><li>Raid Weekends</li><li>Locked Containers &amp; Bunkers</li><li>100k Starter Cash</li><li>Restart every 2 hours</li>
+            </ul>
+            <div data-i18n-html="server.cherno.details">
+              <p>Build by looting. Dominate by raiding. Survive if you can. No handouts and no safe-zone hiding: just gunfights, raids, betrayals and faction wars.</p>
+              <p>Nails and building supplies matter.</p>
+            </div>
+          </details>
+          <a class="join" href="https://discord.gg/100xbsbv" target="_blank" rel="noopener" data-i18n="server.cherno.discord">JOIN CHERNO DISCORD</a>
         </div>
-        <a class="join" href="https://dayzbot.com/servers" target="_blank" rel="noopener" data-i18n="directory.cta">OPEN LIVE SERVER LIST</a>
+        <article class="server-profile">
+          <div class="server-profile-head">
+            <span class="server-emblem" aria-hidden="true">◈</span>
+            <div><div class="serial">BSBV // XBOX // VANILLA+</div><h3 data-i18n="server.vanilla.name">BsBv Vanilla+</h3></div>
+            <span class="server-loot" data-i18n="server.vanilla.loot">2x LOOT</span>
+          </div>
+          <p data-i18n="server.vanilla.pitch">Official-style DayZ with more action and less dead time, while keeping the hardcore survival feel.</p>
+          <details class="server-more">
+            <summary data-i18n="server.details">SERVER DETAILS</summary>
+            <ul class="server-feature-list" data-i18n-html="server.vanilla.features">
+              <li>Official-style experience</li><li>2x Boosted Loot</li><li>24/7 Raiding</li><li>Full cars ready to drive</li><li>Key Rooms &amp; Bunkers</li><li>Oil Rig</li><li>Balanced Economy</li><li>Hardcore Survival</li>
+            </ul>
+            <div data-i18n-html="server.vanilla.details">
+              <p>Built to stay close to official DayZ while still being fun. No over-modded nonsense, instant kits or easy mode—just DayZ with less dead time.</p>
+            </div>
+          </details>
+          <a class="join" href="https://discord.gg/bsbvdayz" target="_blank" rel="noopener" data-i18n="server.vanilla.discord">JOIN DISCORD</a>
+        </article>
+      </div>
+      <div class="community-note" data-i18n-html="community.serverNote">
+        <p><strong>UK &amp; US owned.</strong> Growing community looking for factions, raiders and grinders.</p>
+        <p>Old-school BsBv KOH events may return if activity grows.</p>
+      </div>
+      <div class="directory-source">
+        <span data-i18n="directory.sourceNote">For live player counts, open the DayZBot server directory.</span>
+        <a class="tag" href="https://dayzbot.com/servers" target="_blank" rel="noopener" data-i18n="directory.cta">OPEN LIVE SERVER LIST</a>
       </div>
     </div>
   </section>
@@ -266,14 +345,14 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
     <div class="shell">
       <div class="section-heading"><h2><b>///</b> <span data-i18n="features.title">SERVER FEATURES</span> <b>///</b></h2></div>
       <div class="features">
-        <article class="feature"><div class="ico" aria-hidden="true">▣</div><h3 data-i18n="feature.trader">CUSTOM TRADER</h3></article>
-        <article class="feature"><div class="ico" aria-hidden="true">♜</div><h3 data-i18n="feature.bases">CUSTOM BASES</h3></article>
-        <article class="feature"><div class="ico" aria-hidden="true">▰</div><h3 data-i18n="feature.vehicles">FULL CARS &amp; HUMVEE</h3></article>
-        <article class="feature"><div class="ico" aria-hidden="true">♖</div><h3 data-i18n="feature.castles">FACTION CASTLES</h3></article>
-        <article class="feature"><div class="ico" aria-hidden="true">⚙</div><h3 data-i18n="feature.events">EVENTS (3 WEEKLY)</h3></article>
-        <article class="feature"><div class="ico" aria-hidden="true">▥</div><h3 data-i18n="feature.stats">DAYZ++ GLOBAL STATS</h3></article>
-        <article class="feature"><div class="ico" aria-hidden="true">◉</div><h3 data-i18n="feature.bots">HULK BOT &amp; JINIE BOT</h3></article>
-        <article class="feature"><div class="ico" aria-hidden="true">▣</div><h3 data-i18n="feature.loot">BOOSTED LOOT</h3></article>
+        <article class="feature"><div class="ico" aria-hidden="true">⌖</div><h3 data-i18n="feature.trader">OPEN KOS TRADERS</h3></article>
+        <article class="feature"><div class="ico" aria-hidden="true">♜</div><h3 data-i18n="feature.bases">CUSTOM FACTION BASES</h3></article>
+        <article class="feature"><div class="ico" aria-hidden="true">▰</div><h3 data-i18n="feature.vehicles">FULL CARS</h3></article>
+        <article class="feature"><div class="ico" aria-hidden="true">♖</div><h3 data-i18n="feature.castles">KEY ROOMS &amp; BUNKERS</h3></article>
+        <article class="feature"><div class="ico" aria-hidden="true">⚙</div><h3 data-i18n="feature.events">CONVOYS &amp; EVENTS</h3></article>
+        <article class="feature"><div class="ico" aria-hidden="true">▥</div><h3 data-i18n="feature.stats">DAYZ++</h3></article>
+        <article class="feature"><div class="ico" aria-hidden="true">◉</div><h3 data-i18n="feature.bots">HULK BOT</h3></article>
+        <article class="feature"><div class="ico" aria-hidden="true">▣</div><h3 data-i18n="feature.loot">BALANCED ECONOMY</h3></article>
       </div>
     </div>
   </section>
@@ -281,22 +360,32 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
     <div class="shell briefing-grid">
       <article class="info-panel">
         <h2><span class="panel-icon" aria-hidden="true">▤</span><span data-i18n="rules.title">SERVER RULES</span></h2>
-        <ul class="rules-list">
-          <li><span class="rule-check" aria-hidden="true">✓</span><span data-i18n="rule.whitelist">Whitelisted Server</span></li>
-          <li><span class="rule-check" aria-hidden="true">✓</span><span data-i18n="rule.controller">Controller Only</span></li>
-          <li><span class="rule-check" aria-hidden="true">✓</span><span data-i18n="rule.doxxing">No Doxxing / IRL Threats</span></li>
-          <li><span class="rule-check" aria-hidden="true">✓</span><span data-i18n="rule.toxicity">Keep Toxicity In-Game</span></li>
-          <li><span class="rule-check" aria-hidden="true">✓</span><span data-i18n="rule.raiding">No Base Raiding Outside Events</span></li>
-          <li><span class="rule-check" aria-hidden="true">✓</span><span data-i18n="rule.staff">Follow Staff Instructions</span></li>
-        </ul>
+        <div class="rules-accordion">
+          <details class="rule-accordion">
+            <summary data-i18n="rules.general.title">GAME RULES</summary>
+            <div class="rule-content" data-i18n-html="rules.general">
+              <ul><li><strong>Accounts:</strong> 1 main account and up to 3 alternate accounts.</li><li>Faction size: minimum 4–5 players, maximum 20.</li><li>Vehicle wipe: Wednesdays at 5pm EST.</li></ul>
+            </div>
+          </details>
+          <details class="rule-accordion">
+            <summary data-i18n="rules.base.title">BASE &amp; RAID RULES</summary>
+            <div class="rule-content" data-i18n-html="rules.base">
+              <ul><li>Maximum 35 gates.</li><li>No base griefing or exploit use.</li></ul>
+            </div>
+          </details>
+          <details class="rule-accordion">
+            <summary data-i18n="rules.schedule.title">CHERNO RAID WINDOW</summary>
+            <div class="rule-content" data-i18n-html="rules.schedule"><p>Friday 5pm EST / 10pm GMT to Sunday 7pm EST / 12am GMT.</p></div>
+          </details>
+        </div>
       </article>
       <article class="info-panel">
         <h2><span class="panel-icon" aria-hidden="true">♟</span><span data-i18n="join.title">HOW TO JOIN</span></h2>
         <ol class="join-steps">
-          <li><span class="step-number">1</span><span data-i18n="join.step1">Join our Discord</span></li>
-          <li><span class="step-number">2</span><span data-i18n="join.step2">Read the Rules</span></li>
-          <li><span class="step-number">3</span><span data-i18n="join.step3">Submit your Whitelist</span></li>
-          <li><span class="step-number">4</span><span data-i18n="join.step4">Get Approved &amp; Play</span></li>
+          <li><span class="step-number">1</span><span data-i18n="join.step1">Search for BsBv Cherno or BsBv Vanilla+</span></li>
+          <li><span class="step-number">2</span><span data-i18n="join.step2">Join the Discord</span></li>
+          <li><span class="step-number">3</span><span data-i18n="join.step3">Read the server rules</span></li>
+          <li><span class="step-number">4</span><span data-i18n="join.step4">Choose your server and survive</span></li>
         </ol>
       </article>
     </div>
@@ -305,7 +394,7 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
     <div class="shell">
       <div class="section-heading"><h2><b>///</b> <span data-i18n="events.title">COMMUNITY EVENTS</span> <b>///</b></h2></div>
       <div class="events-strip">
-        <div><h3 data-i18n="events.frequency">3 WEEKLY EVENTS</h3><p data-i18n="events.description">Community events throughout the week. Check Discord for dates and details.</p></div>
+        <div><h3 data-i18n="events.frequency">CONVOYS &amp; EVENTS</h3><p data-i18n="events.description">Check Discord for current event dates. Old-school KOH events may return as the community grows.</p></div>
         <a class="join" href="https://discord.gg/bsbvdayz" target="_blank" rel="noopener" data-i18n="events.cta">VIEW EVENT INFO</a>
       </div>
     </div>
@@ -313,7 +402,7 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
   <section id="discord">
     <div class="shell community">
       <div class="emblem">BSBV</div>
-      <div class="community-text"><h2 data-i18n="community.title">JOIN THE <span>COMMUNITY</span></h2><p data-i18n="community.description">SERVER INFO // RULES // EVENTS // SUPPORT</p></div>
+      <div class="community-text"><h2 data-i18n-html="community.title">JOIN THE <span>COMMUNITY</span></h2><p data-i18n="community.description">SERVER INFO // RULES // EVENTS // SUPPORT</p></div>
       <a class="join" href="https://discord.gg/bsbvdayz" target="_blank" rel="noopener" data-i18n="community.join">OPEN DISCORD</a>
     </div>
   </section>
@@ -331,28 +420,80 @@ const translations = {
     "hero.kicker": "BSBV SURVIVOR NETWORK // XBOX",
     "hero.slogan": "SURVIVE <b>•</b> BUILD <b>•</b> TRADE <b>•</b> FIGHT",
     "hero.join": "JOIN THE BSBV COMMUNITY",
-    "hero.platform": "PLATFORM", "hero.maps": "MAPS", "hero.access": "ACCESS",
+    "hero.platform": "PLATFORM", "hero.maps": "SERVERS", "hero.access": "PLAYSTYLE",
     "hero.servers": "VIEW SERVERS",
-    "directory.title": "DAYZ SERVER DIRECTORY",
-    "directory.description": "Open DayZBot's live server list. Xbox listings are not embedded here yet.",
-    "directory.cta": "OPEN LIVE SERVER LIST",
+    "directory.title": "CHOOSE YOUR SERVER",
+    "directory.description": "Two Xbox experiences. Pick your fight.",
+    "directory.cta": "OPEN DAYZBOT LIVE LIST",
+    "directory.sourceNote": "Live player counts are not embedded yet; open the DayZBot server directory.",
+    "server.cherno.name": "100x | BsBv Cherno",
+    "server.cherno.short": "10x BOOSTED LOOT · KOS PVP",
+    "server.cherno.tag": "WEEKEND RAIDS",
+    "server.cherno.loot": "10x LOOT",
+    "server.cherno.pitch": "For players who miss the old DayZ feeling: hardcore PvP, open KOS traders and a real grind economy.",
+    "server.cherno.features": `<li>10x Boosted Loot</li><li>Open KOS Traders</li><li>Glock Spawn</li><li>Hulk Bot</li><li>DayZ++</li><li>Custom Faction Bases</li><li>Free 100m Base Ping</li><li>Raid Weekends</li><li>Locked Containers &amp; Bunkers</li><li>100k Starter Cash</li><li>Restart every 2 hours</li>`,
+    "server.cherno.details": `<p>Build by looting. Dominate by raiding. Survive if you can. No handouts and no safe-zone hiding: just gunfights, raids, betrayals and faction wars.</p><p>Nails and building supplies matter.</p>`,
+    "server.cherno.discord": "JOIN CHERNO DISCORD",
+    "server.vanilla.name": "BsBv Vanilla+",
+    "server.vanilla.short": "2x LOOT · 24/7 RAIDING",
+    "server.vanilla.tag": "OFFICIAL-STYLE",
+    "server.vanilla.loot": "2x LOOT",
+    "server.vanilla.pitch": "Official-style DayZ with more action and less dead time, while keeping the hardcore survival feel.",
+    "server.vanilla.features": `<li>Official-style experience</li><li>2x Boosted Loot</li><li>24/7 Raiding</li><li>Full cars ready to drive</li><li>Key Rooms &amp; Bunkers</li><li>Oil Rig</li><li>Balanced Economy</li><li>Hardcore Survival</li>`,
+    "server.vanilla.details": `<p>Built to stay close to official DayZ while still being fun. No over-modded nonsense, instant kits or easy mode—just DayZ with less dead time.</p>`,
+    "server.vanilla.discord": "JOIN DISCORD",
+    "server.details": "SERVER DETAILS",
+    "community.serverNote": `<p><strong>UK &amp; US owned.</strong> Growing community looking for factions, raiders and grinders.</p><p>Old-school BsBv KOH events may return if activity grows.</p>`,
     "server.livonia": "LIVONIA", "server.chernarus": "CHERNARUS",
     "server.snipers": "SNIPERS", "server.m4": "M4 DEATHMATCH",
     "server.main": "MAIN SERVER", "server.pvp": "PVP SERVER",
     "features.title": "SERVER FEATURES",
-    "feature.trader": "CUSTOM TRADER", "feature.bases": "CUSTOM BASES",
-    "feature.vehicles": "FULL CARS & HUMVEE", "feature.castles": "FACTION CASTLES",
-    "feature.events": "EVENTS (3 WEEKLY)", "feature.stats": "DAYZ++ GLOBAL STATS",
-    "feature.bots": "HULK BOT & JINIE BOT", "feature.loot": "BOOSTED LOOT",
-    "rules.title": "SERVER RULES", "rule.whitelist": "Whitelisted Server",
-    "rule.controller": "Controller Only", "rule.doxxing": "No Doxxing / IRL Threats",
-    "rule.toxicity": "Keep Toxicity In-Game", "rule.raiding": "No Base Raiding Outside Events",
-    "rule.staff": "Follow Staff Instructions",
-    "join.title": "HOW TO JOIN", "join.step1": "Join our Discord",
-    "join.step2": "Read the Rules", "join.step3": "Submit your Whitelist",
-    "join.step4": "Get Approved & Play",
-    "events.title": "COMMUNITY EVENTS", "events.frequency": "3 WEEKLY EVENTS",
-    "events.description": "Community events throughout the week. Check Discord for dates and details.",
+    "feature.trader": "OPEN KOS TRADERS", "feature.bases": "CUSTOM FACTION BASES",
+    "feature.vehicles": "FULL CARS", "feature.castles": "KEY ROOMS & BUNKERS",
+    "feature.events": "CONVOYS & EVENTS", "feature.stats": "DAYZ++",
+    "feature.bots": "HULK BOT", "feature.loot": "BALANCED ECONOMY",
+    "rules.title": "SERVER RULES",
+    "rules.general.title": "GAME RULES",
+    "rules.general": `<ul>
+      <li><strong>Accounts:</strong> 1 main account and up to 3 alternate accounts.</li>
+      <li>Do not link accounts for players without Discord. If caught, the minimum ban is 2 days.</li>
+      <li><strong>Faction size:</strong> minimum 4–5 players; maximum 20.</li>
+      <li><strong>Restricted locations:</strong> do not build, place explosives, tents or barrels at Radunin Trader, Black Market (Krisnik), faction bases that are not your own (BOOM exempt), bunkers or Dambog unless an admin says otherwise. Violation results in an auto-ban.</li>
+      <li><strong>Vehicle wipe:</strong> every Wednesday at 5pm EST. Items lost during the wipe will not be reimbursed.</li>
+      <li>Items lost due to DayZ glitches will not be reimbursed.</li>
+      <li>Any build at a base is considered claimed.</li>
+      <li>Keep bases at least 1 km from enemy bases, including traders.</li>
+      <li>Do not block roads with tents or player builds.</li>
+      <li>Controller-assist devices are allowed. PC assist devices/apps are strictly prohibited and result in a permanent, non-appealable ban.</li>
+    </ul>`,
+    "rules.base.title": "BASE & RAID RULES",
+    "rules.base": `<ul>
+      <li>No landmine or claymore traps in enemy bases. Claymores may be used to breach walls; clips may be requested by staff.</li>
+      <li><strong>No base griefing, including:</strong><ul>
+        <li>Dropping loot and shooting it out.</li>
+        <li>Dismantling walls/watchtowers that do not block entry or exit. For vehicle recovery, dismantle only what is necessary.</li>
+        <li>Dropping loot while taking storage or vehicles is allowed, subject to the rule above.</li>
+        <li>Vehicles may be destroyed; do not store valuable loot in them. Lost items will not be reimbursed.</li>
+      </ul></li>
+      <li>Maximum 35 gates.</li>
+      <li>One flagpole per listed free custom faction base. A larger custom base may be allowed two; ask staff first.</li>
+      <li>Build within custom-base walls. Ramp builds are allowed only as far as the ramp bottom; builds beyond the walls/ramp must be removed.</li>
+      <li>No Barbarian walls/towers or X-walls; no ladder traps or barbed-wire tunnels.</li>
+      <li>Maximum two watchtower levels (6 high). No tent stacking.</li>
+      <li>Any build on a ramp can be raided, including zigzags and crawl-unders.</li>
+      <li>Tents/logs may not block your own or an enemy base entrance. Unnecessary tent corridors are prohibited.</li>
+      <li>You may not take over a base or lock its owner out. Logging out inside an enemy base results in at least a ban.</li>
+      <li>Player, vehicle, environment and bag boosting is allowed, but exploits are not. If a boost is used to enter a base, keep clips in case staff requests proof.</li>
+      <li><strong>Prohibited exploits:</strong> tire glitching, campfire/garden-plot boosting, skywalking, under-map swimming, and building into faction bases, fences or watchtowers (including kits/platforms). Use results in an instant, non-appealable ban.</li>
+      <li>Combo-raiding to enter a base is prohibited. Combo-raiding to exit is allowed; after one player gets out, gates may be opened for the group only with proof showing how the code was obtained/spun.</li>
+    </ul>`,
+    "rules.schedule.title": "RAID SCHEDULE",
+    "rules.schedule": `<p><strong>Cherno:</strong> Friday 5pm EST / 10pm GMT through Sunday 7pm EST / 12am GMT.</p><p><strong>Vanilla+:</strong> raiding is available 24/7.</p>`,
+    "join.title": "HOW TO JOIN", "join.step1": "Search for BsBv Cherno or BsBv Vanilla+",
+    "join.step2": "Join the Discord", "join.step3": "Read the server rules",
+    "join.step4": "Choose your server and survive",
+    "events.title": "COMMUNITY EVENTS", "events.frequency": "CONVOYS & EVENTS",
+    "events.description": "Check Discord for current dates. Old-school KOH events may return as the community grows.",
     "events.cta": "VIEW EVENT INFO",
     "community.title": "JOIN THE <span>COMMUNITY</span>",
     "community.description": "SERVER INFO // RULES // EVENTS // SUPPORT",
@@ -371,28 +512,80 @@ const translations = {
     "hero.kicker": "BSBV TÚLÉLŐI HÁLÓZAT // XBOX",
     "hero.slogan": "ÉLD TÚL <b>•</b> ÉPÍTS <b>•</b> KERESKEDJ <b>•</b> HARCOLJ",
     "hero.join": "CSATLAKOZZ A BSBV KÖZÖSSÉGHEZ",
-    "hero.platform": "PLATFORM", "hero.maps": "TÉRKÉPEK", "hero.access": "BELÉPÉS",
+    "hero.platform": "PLATFORM", "hero.maps": "SZERVEREK", "hero.access": "JÁTÉKSTÍLUS",
     "hero.servers": "SZERVERLISTA",
-    "directory.title": "DAYZ SZERVERJEGYZÉK",
-    "directory.description": "Nyisd meg a DayZBot élő szerverlistáját. Az Xbox-szerverek még nincsenek beágyazva ide.",
-    "directory.cta": "ÉLŐ SZERVERLISTA MEGNYITÁSA",
+    "directory.title": "VÁLASSZ SZERVERT",
+    "directory.description": "Két Xbox-élmény. Válaszd ki, melyik illik hozzád.",
+    "directory.cta": "DAYZBOT ÉLŐ LISTA",
+    "directory.sourceNote": "Az élő játékosszám még nincs beágyazva; nyisd meg a DayZBot szerverjegyzékét.",
+    "server.cherno.name": "100x | BsBv Cherno",
+    "server.cherno.short": "10x EMELT LOOT · KOS PVP",
+    "server.cherno.tag": "HÉTVÉGI RAID",
+    "server.cherno.loot": "10x LOOT",
+    "server.cherno.pitch": "Azoknak, akik hiányolják a régi DayZ-élményt: kemény PvP, nyitott KOS kereskedők és valódi grind-alapú gazdaság.",
+    "server.cherno.features": `<li>10x emelt loot</li><li>Nyitott KOS kereskedők</li><li>Glock spawn</li><li>Hulk Bot</li><li>DayZ++</li><li>Egyedi frakcióbázisok</li><li>Ingyenes 100 méteres bázisjelzés</li><li>Hétvégi raid</li><li>Zárt konténerek és bunkerek</li><li>100 000 kezdőtőke</li><li>Újraindítás 2 óránként</li>`,
+    "server.cherno.details": `<p>Építs lootolással. Uralkodj raiddel. Éld túl, ha tudod. Nincs ingyen felszerelés és nincs safe-zone mögé bújás: csak tűzharcok, raidek, árulások és frakcióháborúk.</p><p>A szegek és az építőanyagok tényleg számítanak.</p>`,
+    "server.cherno.discord": "CHERNO DISCORD",
+    "server.vanilla.name": "BsBv Vanilla+",
+    "server.vanilla.short": "2x LOOT · RAID 0–24",
+    "server.vanilla.tag": "OFFICIAL-JELLEGŰ",
+    "server.vanilla.loot": "2x LOOT",
+    "server.vanilla.pitch": "Official-jellegű DayZ több akcióval és kevesebb üresjárattal, a hardcore túlélőhangulat megtartásával.",
+    "server.vanilla.features": `<li>Official-jellegű élmény</li><li>2x emelt loot</li><li>Raid a hét minden napján</li><li>Teljesen működő autók</li><li>Kulcsszobák és bunkerek</li><li>Olajfúrótorony</li><li>Kiegyensúlyozott gazdaság</li><li>Hardcore túlélés</li>`,
+    "server.vanilla.details": `<p>Az official DayZ-hez közel marad, de szórakoztatóbb ritmussal. Nincsenek túlmodolt dolgok, instant felszerelések vagy könnyített mód — csak DayZ kevesebb üresjárattal.</p>`,
+    "server.vanilla.discord": "DISCORD MEGNYITÁSA",
+    "server.details": "SZERVER RÉSZLETEI",
+    "community.serverNote": `<p><strong>UK- és US-tulajdonú szerverek.</strong> A növekvő közösség frakciókat, raidereket és grindoló játékosokat vár.</p><p>Ha elegen lesznek aktívak, visszatérhetnek a régi BsBv KOH-események.</p>`,
     "server.livonia": "LIVONIA", "server.chernarus": "CHERNARUS",
     "server.snipers": "MESTERLÖVÉSZ", "server.m4": "M4 DEATHMATCH",
     "server.main": "FŐ SZERVER", "server.pvp": "PVP SZERVER",
     "features.title": "SZERVERFUNKCIÓK",
-    "feature.trader": "EGYEDI KERESKEDŐ", "feature.bases": "EGYEDI BÁZISOK",
-    "feature.vehicles": "TELJES AUTÓK ÉS HUMVEE", "feature.castles": "FRAKCIÓS KASTÉLYOK",
-    "feature.events": "ESEMÉNYEK (HETI 3)", "feature.stats": "DAYZ++ GLOBÁLIS STATISZTIKÁK",
-    "feature.bots": "HULK BOT ÉS JINIE BOT", "feature.loot": "EMELT ZSÁKMÁNY",
-    "rules.title": "SZERVER SZABÁLYOK", "rule.whitelist": "Whitelistes szerver",
-    "rule.controller": "Csak kontrollerrel", "rule.doxxing": "Doxxing és IRL fenyegetés tilos",
-    "rule.toxicity": "A toxicitás maradjon a játékban", "rule.raiding": "Bázisraid csak eseményen",
-    "rule.staff": "Kövesd a staff utasításait",
-    "join.title": "CSATLAKOZÁS", "join.step1": "Csatlakozz a Discordhoz",
-    "join.step2": "Olvasd el a szabályokat", "join.step3": "Küldd be a whitelist kérelmed",
-    "join.step4": "Jóváhagyás után indulhat a játék",
-    "events.title": "KÖZÖSSÉGI ESEMÉNYEK", "events.frequency": "HETI 3 ESEMÉNY",
-    "events.description": "Heti közösségi események. Az időpontokért és részletekért nézd meg a Discordot.",
+    "feature.trader": "NYITOTT KOS KERESKEDŐK", "feature.bases": "EGYEDI FRAKCIÓBÁZISOK",
+    "feature.vehicles": "TELJES AUTÓK", "feature.castles": "KULCSSZOBÁK ÉS BUNKEREK",
+    "feature.events": "KONVOJOK ÉS ESEMÉNYEK", "feature.stats": "DAYZ++",
+    "feature.bots": "HULK BOT", "feature.loot": "KIEGYENSÚLYOZOTT GAZDASÁG",
+    "rules.title": "SZERVER SZABÁLYOK",
+    "rules.general.title": "JÁTÉKSZABÁLYOK",
+    "rules.general": `<ul>
+      <li><strong>Fiókok:</strong> 1 fő fiók és legfeljebb 3 alt fiók engedélyezett.</li>
+      <li>Discord nélküli játékos fiókjait tilos összekapcsolni. Lebukás esetén legalább 2 nap ban jár.</li>
+      <li><strong>Frakciólétszám:</strong> minimum 4–5, maximum 20 játékos.</li>
+      <li><strong>Korlátozott helyszínek:</strong> admin engedélye nélkül tilos építeni, robbanóanyagot, sátrat vagy hordót elhelyezni a Radunin kereskedőnél, a Black Marketen (Krisnik), más frakció bázisán (BOOM kivételével), a bunkereknél vagy Dambognál. A szabály megszegése automatikus bant von maga után.</li>
+      <li><strong>Járműwipe:</strong> minden szerdán 17:00 EST-kor. A wipe során elveszett tárgyakért nem jár kártérítés.</li>
+      <li>A DayZ-hibák miatt elveszett tárgyakat nem térítik meg.</li>
+      <li>A bázison lévő építmények igényeltnek számítanak.</li>
+      <li>Az ellenséges bázisoktól — a kereskedőktől is — legalább 1 km-re építkezz.</li>
+      <li>Tilos az utak eltorlaszolása sátorral vagy játékos által épített szerkezettel.</li>
+      <li>Kontrolleres rásegítő eszközök engedélyezettek. PC-s rásegítő eszközök és alkalmazások használata szigorúan tilos; végleges, fellebbezés nélküli bant von maga után.</li>
+    </ul>`,
+    "rules.base.title": "BÁZIS- ÉS RAID-SZABÁLYOK",
+    "rules.base": `<ul>
+      <li>Ellenséges bázisban tilos taposóaknát vagy claymore-t csapdának elhelyezni. Claymore falak bontására használható; az admin kérhet róla felvételt.</li>
+      <li><strong>Tilos a bázisok griefelése, például:</strong><ul>
+        <li>Loot ledobása és kilövése.</li>
+        <li>Olyan falak vagy őrtornyok lebontása, amelyek nem akadályozzák a ki- és bejutást. Jármű kiviteléhez csak a szükséges részt bonthatod el.</li>
+        <li>Tárolók vagy járművek elvitele közben a loot ledobása engedélyezett, a fenti szabály betartásával.</li>
+        <li>Járművek megsemmisíthetők; ne tárolj bennük értékes lootot. Az elveszett tárgyakért nem jár kártérítés.</li>
+      </ul></li>
+      <li>Legfeljebb 35 kapu lehet.</li>
+      <li>A listázott ingyenes egyedi frakcióbázison 1 zászlórúd engedélyezett. Nagyobb egyedi bázisnál 2 is engedélyezhető, de előtte kérdezd meg a staffot.</li>
+      <li>Az egyedi bázis falain belül építkezz. Rámpán csak a rámpa aljáig építhetsz; a falakon vagy rámpán kívüli építményeket el kell távolítani.</li>
+      <li>Tilos a Barbarian fal/torony, az X-fal, a létracsapda és a szögesdrót-alagút.</li>
+      <li>Legfeljebb 2 őrtorony-magasság (6 szint) engedélyezett. Tilos a sátrak egymásra pakolása.</li>
+      <li>A rámpán lévő bármely építmény raidelhető, a cikkcakkok és crawl-underek is.</li>
+      <li>Tilos sátorral vagy farönkkel eltorlaszolni saját vagy ellenséges bázis bejáratát. A felesleges sátorfolyosók is tilosak.</li>
+      <li>Tilos más bázisát átvenni vagy a tulajdonost kizárni. Ellenséges bázisban kilépés legalább bant von maga után.</li>
+      <li>Játékos-, jármű-, környezeti és táskás boostolás engedélyezett, de exploit nem. Bázisba boostolásnál tarts meg felvételt arra az esetre, ha a staff kéri.</li>
+      <li><strong>Tiltott exploitok:</strong> tire glitch, tábortűz-/ültetőágyás-boost, skywalking, pálya alatti úszás, valamint építés frakcióbázisba, kerítésbe vagy őrtoronyba (a kiteket és platformokat is beleértve). Használatuk azonnali, fellebbezés nélküli bant von maga után.</li>
+      <li>Tilos combo raidelni a bázisba való bejutáshoz. Kijutáshoz engedélyezett; miután egy játékos kijutott, a többieknek csak akkor nyithat kaput, ha bizonyíték van a kód megszerzéséről vagy kiforgatásáról.</li>
+    </ul>`,
+    "rules.schedule.title": "RAID IDŐPONTOK",
+    "rules.schedule": `<p><strong>Cherno:</strong> péntek 17:00 EST / 22:00 GMT-től vasárnap 19:00 EST / hétfő 00:00 GMT-ig.</p><p><strong>Vanilla+:</strong> raidelés a hét minden napján, 0–24-ben.</p>`,
+    "join.title": "HOGYAN CSATLAKOZZ", "join.step1": "Keress rá: BsBv Cherno vagy BsBv Vanilla+",
+    "join.step2": "Csatlakozz a Discordhoz", "join.step3": "Olvasd el a szerver szabályait",
+    "join.step4": "Válassz szervert és éld túl",
+    "events.title": "KÖZÖSSÉGI ESEMÉNYEK", "events.frequency": "KONVOJOK ÉS ESEMÉNYEK",
+    "events.description": "Az aktuális időpontokért nézd meg a Discordot. A régi BsBv KOH-események visszatérhetnek, ha nő az aktivitás.",
     "events.cta": "ESEMÉNYINFÓ A DISCORDON",
     "community.title": "CSATLAKOZZ A <span>KÖZÖSSÉGHEZ</span>",
     "community.description": "SZERVERINFÓ // SZABÁLYOK // ESEMÉNYEK // SEGÍTSÉG",
