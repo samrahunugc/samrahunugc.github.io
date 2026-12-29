@@ -194,8 +194,8 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
 .directory-copy p{margin:0;color:#c3c4bf;font:14px/1.6 Arial,sans-serif}
 .directory-panel .join{position:relative;z-index:1;white-space:nowrap}
 @media(max-width:700px){.directory-panel{align-items:stretch;flex-direction:column;padding:20px;gap:16px}.directory-panel .join{white-space:normal;text-align:center}}
-.servergrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-.server-profile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.servergrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.server-profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .server-profile{position:relative;padding:22px;border:1px solid #55595a;background:linear-gradient(180deg,#15181a,#090b0c);box-shadow:inset 0 0 32px #000;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
 .server-profile:hover,.server-profile:focus-within{transform:translateY(-3px);border-color:var(--red);box-shadow:inset 0 0 32px #000,0 8px 22px #000a}
 .server-profile:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,transparent,var(--red),transparent)}
@@ -231,6 +231,7 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
 .rule-content strong{color:#fff}
 .briefing-grid{align-items:start}
 .join-steps li{align-items:flex-start}
+@media(max-width:900px){.server-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.servergrid,.server-profile-grid{grid-template-columns:1fr}.server-profile{padding:17px}.server-profile-head h3{font-size:24px}.server-feature-list{grid-template-columns:1fr}.directory-source{align-items:stretch;flex-direction:column}.rule-accordion{padding:0 12px}.rule-content{font-size:12px}}
 @media(hover:hover){.server-profile:hover .server-more:not([open])>ul.server-feature-list{display:grid}.server-profile:hover .server-more:not([open])>div{display:block}}
 </style>
@@ -269,7 +270,7 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
       <p class="slogan" data-i18n-html="hero.slogan">SURVIVE <b>•</b> BUILD <b>•</b> TRADE <b>•</b> FIGHT</p>
       <div class="hero-intel" aria-hidden="true">
         <div><small data-i18n="hero.platform">PLATFORM</small><strong>XBOX</strong></div>
-        <div><small data-i18n="hero.maps">SERVERS</small><strong>CHERNO / VANILLA+</strong></div>
+        <div><small data-i18n="hero.maps">SERVERS</small><strong>CHERNO / VANILLA+ / LIVONIA</strong></div>
         <div><small data-i18n="hero.access">PLAYSTYLE</small><strong>PVP / SURVIVAL</strong></div>
       </div>
       <div class="hero-cta">
@@ -285,13 +286,14 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
       <div class="servergrid">
         <article class="server"><span class="server-mark" aria-hidden="true">♜</span><div class="serial">BSBV // XBOX // 01</div><h3 data-i18n="server.cherno.name">100x | BsBv Cherno</h3><p data-i18n="server.cherno.short">10x BOOSTED LOOT · KOS PVP</p><span class="tag" data-i18n="server.cherno.tag">WEEKEND RAIDS</span></article>
         <article class="server"><span class="server-mark" aria-hidden="true">◈</span><div class="serial">BSBV // XBOX // 02</div><h3 data-i18n="server.vanilla.name">BsBv Vanilla+</h3><p data-i18n="server.vanilla.short">2x LOOT · 24/7 RAIDING</p><span class="tag" data-i18n="server.vanilla.tag">OFFICIAL-STYLE</span></article>
+        <article class="server"><span class="server-mark" aria-hidden="true">◈</span><div class="serial">BSBV // XBOX // 03</div><h3 data-i18n="server.livonia.name">10x Loot | Livonia</h3><p data-i18n="server.livonia.short">10x BOOSTED LOOT · LIVONIA</p><span class="tag" data-i18n="server.livonia.tag">HARDCORE PVP</span></article>
       </div>
     </div>
   </section>
   <section id="dayz-servers" class="directory-section">
     <div class="shell">
       <div class="section-heading"><h2><b>///</b> <span data-i18n="directory.title">CHOOSE YOUR SERVER</span> <b>///</b></h2></div>
-      <p class="intro" data-i18n="directory.description">Two Xbox experiences. Pick your fight.</p>
+      <p class="intro" data-i18n="directory.description">Three Xbox experiences. Pick your fight.</p>
       <div class="server-profile-grid">
         <article class="server-profile">
           <div class="server-profile-head">
@@ -329,6 +331,26 @@ footer{border-color:#303335;color:#999;font:10px 'Share Tech Mono',monospace}
             </div>
           </details>
           <a class="join" href="https://discord.gg/bsbvdayz" target="_blank" rel="noopener" data-i18n="server.vanilla.discord">JOIN DISCORD</a>
+        </article>
+        <article class="server-profile">
+          <div class="server-profile-head">
+            <span class="server-emblem" aria-hidden="true">◈</span>
+            <div><div class="serial">BSBV // XBOX // LIVONIA</div><h3 data-i18n="server.livonia.name">10x Loot | Livonia</h3></div>
+            <span class="server-loot" data-i18n="server.livonia.loot">10x LOOT</span>
+          </div>
+          <p data-i18n="server.livonia.pitch">10x loot on Livonia. Check Discord for the full server information.</p>
+          <details class="server-more">
+            <summary data-i18n="server.details">SERVER DETAILS</summary>
+            <ul class="server-feature-list" data-i18n-html="server.livonia.features">
+              <li>10x Boosted Loot</li><li>Livonia Map</li><li>KOS PvP</li><li>Custom Faction Bases</li><li>Weekend Raids</li><li>Discord Rules</li>
+            </ul>
+            <div data-i18n-html="server.livonia.details">
+              <p>Maximum 20 faction players, 35 gates and weekend raids. Build at least 1 km from enemy bases and traders; vehicle wipes occur every Wednesday at 5pm EST.</p>
+              <p>Exploit boosting receives a permanent ban. Account linking and trap placement may receive at least a 2-day ban; griefing and prohibited-zone building may receive at least a 3-day ban.</p>
+              <p>Base blocking and prohibited builds are faction-strike offences. Excess faction members or prohibited builds must be corrected within 24 hours; 3 faction strikes result in disbandment.</p>
+            </div>
+          </details>
+          <a class="join" href="https://discord.gg/bsbvdayz" target="_blank" rel="noopener" data-i18n="server.livonia.discord">JOIN BSBV DISCORD</a>
         </article>
       </div>
       <div class="community-note" data-i18n-html="community.serverNote">
@@ -423,7 +445,7 @@ const translations = {
     "hero.platform": "PLATFORM", "hero.maps": "SERVERS", "hero.access": "PLAYSTYLE",
     "hero.servers": "VIEW SERVERS",
     "directory.title": "CHOOSE YOUR SERVER",
-    "directory.description": "Two Xbox experiences. Pick your fight.",
+    "directory.description": "Three Xbox experiences. Pick your fight.",
     "directory.cta": "OPEN DAYZBOT LIVE LIST",
     "directory.sourceNote": "Live player counts are not embedded yet; open the DayZBot server directory.",
     "server.cherno.name": "100x | BsBv Cherno",
@@ -442,6 +464,14 @@ const translations = {
     "server.vanilla.features": `<li>Official-style experience</li><li>2x Boosted Loot</li><li>24/7 Raiding</li><li>Full cars ready to drive</li><li>Key Rooms &amp; Bunkers</li><li>Oil Rig</li><li>Balanced Economy</li><li>Hardcore Survival</li>`,
     "server.vanilla.details": `<p>Built to stay close to official DayZ while still being fun. No over-modded nonsense, instant kits or easy mode—just DayZ with less dead time.</p>`,
     "server.vanilla.discord": "JOIN DISCORD",
+    "server.livonia.name": "10x Loot | Livonia",
+    "server.livonia.loot": "10x LOOT",
+    "server.livonia.short": "10x BOOSTED LOOT · LIVONIA",
+    "server.livonia.tag": "HARDCORE PVP",
+    "server.livonia.pitch": "10x loot on Livonia. Check Discord for the full server information.",
+    "server.livonia.features": `<li>10x Boosted Loot</li><li>Livonia Map</li><li>KOS PvP</li><li>Custom Faction Bases</li><li>Weekend Raids</li><li>Discord Rules</li>`,
+    "server.livonia.details": `<p><strong>Game rules:</strong> 1 main account plus up to 3 alts. No account linking for players without Discord. Factions require 4–5 to 20 players. Build, boom, tents and barrels are prohibited at Radunin, Krisnik, enemy faction bases, bunkers and Dambog.</p><p><strong>Raids:</strong> Friday 5pm EST / 10pm GMT to Sunday 7pm EST / 12am GMT. Maximum 35 gates. Build within custom-base walls and keep bases at least 1 km from enemy bases and traders.</p><p><strong>Personal storage:</strong> 2 wooden crates, 3 sea chests, 5 barrels and 2 tents per player, in or outside a faction.</p><p><strong>Main loot room:</strong> 5 sea chests, 20 wooden crates, 20 barrels and 5 tents. Bases may contain no more than 25 tents total. Administrators may remove excess tents, regardless of loot inside.</p><p><strong>Vehicle limits:</strong> Factions: 4 sedans/hatchbacks, 3 Humvees and 2 trucks. Solo/duo: 3 sedans/hatchbacks, 2 Humvees and 1 truck.</p><p><strong>Punishments:</strong> Exploit boosting is a permanent ban. Account linking and trap placement may receive at least a 2-day ban; griefing and prohibited-zone building may receive at least a 3-day ban. Staff may increase punishments based on severity.</p><p><strong>Faction strikes:</strong> Prohibited base builds and excess faction members must be corrected within 24 hours. Base blocking during a raid or to prevent raiding receives a faction strike and at least a 2-day ban for the player responsible. 3 faction strikes result in disbandment.</p><p>Vehicle wipes occur Wednesdays at 5pm EST. Controller assist is allowed; PC assist devices/apps are not.</p>`,
+    "server.livonia.discord": "JOIN BSBV DISCORD",
     "server.details": "SERVER DETAILS",
     "community.serverNote": `<p><strong>UK &amp; US owned.</strong> Growing community looking for factions, raiders and grinders.</p><p>Old-school BsBv KOH events may return if activity grows.</p>`,
     "server.livonia": "LIVONIA", "server.chernarus": "CHERNARUS",
@@ -489,7 +519,7 @@ const translations = {
     </ul>`,
     "rules.schedule.title": "RAID SCHEDULE",
     "rules.schedule": `<p><strong>Cherno:</strong> Friday 5pm EST / 10pm GMT through Sunday 7pm EST / 12am GMT.</p><p><strong>Vanilla+:</strong> raiding is available 24/7.</p>`,
-    "join.title": "HOW TO JOIN", "join.step1": "Search for BsBv Cherno or BsBv Vanilla+",
+    "join.title": "HOW TO JOIN", "join.step1": "Search for BsBv Cherno, BsBv Vanilla+ or Livonia",
     "join.step2": "Join the Discord", "join.step3": "Read the server rules",
     "join.step4": "Choose your server and survive",
     "events.title": "COMMUNITY EVENTS", "events.frequency": "CONVOYS & EVENTS",
@@ -515,7 +545,7 @@ const translations = {
     "hero.platform": "PLATFORM", "hero.maps": "SZERVEREK", "hero.access": "JÁTÉKSTÍLUS",
     "hero.servers": "SZERVERLISTA",
     "directory.title": "VÁLASSZ SZERVERT",
-    "directory.description": "Két Xbox-élmény. Válaszd ki, melyik illik hozzád.",
+    "directory.description": "Három Xbox-élmény. Válaszd ki, melyik illik hozzád.",
     "directory.cta": "DAYZBOT ÉLŐ LISTA",
     "directory.sourceNote": "Az élő játékosszám még nincs beágyazva; nyisd meg a DayZBot szerverjegyzékét.",
     "server.cherno.name": "100x | BsBv Cherno",
@@ -534,6 +564,12 @@ const translations = {
     "server.vanilla.features": `<li>Official-jellegű élmény</li><li>2x emelt loot</li><li>Raid a hét minden napján</li><li>Teljesen működő autók</li><li>Kulcsszobák és bunkerek</li><li>Olajfúrótorony</li><li>Kiegyensúlyozott gazdaság</li><li>Hardcore túlélés</li>`,
     "server.vanilla.details": `<p>Az official DayZ-hez közel marad, de szórakoztatóbb ritmussal. Nincsenek túlmodolt dolgok, instant felszerelések vagy könnyített mód — csak DayZ kevesebb üresjárattal.</p>`,
     "server.vanilla.discord": "DISCORD MEGNYITÁSA",
+    "server.livonia.name": "10x Loot | Livonia",
+    "server.livonia.loot": "10x LOOT",
+    "server.livonia.pitch": "10x loot Livonián. A teljes szerverinfóért nézd meg a Discordot.",
+    "server.livonia.features": `<li>10x emelt loot</li><li>Livonia pálya</li>`,
+    "server.livonia.details": `<p><strong>Játékszabályok:</strong> 1 fő és legfeljebb 3 alt fiók. Discord nélküli játékos fiókjait tilos összekötni. Frakciólétszám: 4–5–20 játékos. Raduninban, Krisniknél, idegen frakcióbázisokban, bunkerekben és Dambognál tilos építeni, robbantani, sátrat vagy hordót elhelyezni.</p><p><strong>Raid:</strong> péntek 17:00 EST / 22:00 GMT–vasárnap 19:00 EST / 12:00 GMT. Legfeljebb 35 kapu. Egyedi bázisfalakon belül építkezz, és maradj legalább 1 km-re az ellenséges bázisoktól és kereskedőktől.</p><p><strong>Személyes tároló:</strong> játékosonként 2 fa láda, 3 tengeri láda, 5 hordó és 2 sátor, frakciótagként vagy szólóban is.</p><p><strong>Fő lootterem:</strong> 5 tengeri láda, 20 fa láda, 20 hordó és 5 sátor. Egy bázison összesen legfeljebb 25 sátor lehet. Az adminok a felesleges sátrakat a loot ellenére eltávolíthatják.</p><p><strong>Járműlimitek:</strong> frakció: 4 sedan/hatchback, 3 Humvee és 2 teherautó. Szóló/duó: 3 sedan/hatchback, 2 Humvee és 1 teherautó.</p><p><strong>Büntetések:</strong> Exploit-boostolás végleges ban. Fiókösszekötés és csapdázás legalább 2 napos ban; griefelés és tiltott zónában építés legalább 3 napos ban. Az admin súlyosság alapján növelheti a büntetést.</p><p><strong>Frakcióstrike-ok:</strong> Tiltott bázisépítmények és túl sok frakciótag 24 órán belül eltávolítandó. Raid alatti vagy raid megakadályozására használt bázisblokkolás frakcióstrike és a helyező játékosnak legalább 2 napos ban. 3 strike a frakció feloszlatását eredményezi.</p><p>A járműwipe minden szerdán 17:00 EST-kor van. Kontroller-rásegítő engedélyezett; PC rásegítő eszközök és appok tilosak.</p>`,
+    "server.livonia.discord": "BSBV DISCORD MEGNYITÁSA",
     "server.details": "SZERVER RÉSZLETEI",
     "community.serverNote": `<p><strong>UK- és US-tulajdonú szerverek.</strong> A növekvő közösség frakciókat, raidereket és grindoló játékosokat vár.</p><p>Ha elegen lesznek aktívak, visszatérhetnek a régi BsBv KOH-események.</p>`,
     "server.livonia": "LIVONIA", "server.chernarus": "CHERNARUS",
@@ -581,7 +617,7 @@ const translations = {
     </ul>`,
     "rules.schedule.title": "RAID IDŐPONTOK",
     "rules.schedule": `<p><strong>Cherno:</strong> péntek 17:00 EST / 22:00 GMT-től vasárnap 19:00 EST / hétfő 00:00 GMT-ig.</p><p><strong>Vanilla+:</strong> raidelés a hét minden napján, 0–24-ben.</p>`,
-    "join.title": "HOGYAN CSATLAKOZZ", "join.step1": "Keress rá: BsBv Cherno vagy BsBv Vanilla+",
+    "join.title": "HOGYAN CSATLAKOZZ", "join.step1": "Keress rá: BsBv Cherno, BsBv Vanilla+ vagy Livonia",
     "join.step2": "Csatlakozz a Discordhoz", "join.step3": "Olvasd el a szerver szabályait",
     "join.step4": "Válassz szervert és éld túl",
     "events.title": "KÖZÖSSÉGI ESEMÉNYEK", "events.frequency": "KONVOJOK ÉS ESEMÉNYEK",
